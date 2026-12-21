@@ -2,340 +2,156 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover mobile apps by JaryalTech: Network Toolbox and UPI SoundBox.">
-  <meta name="theme-color" content="#0b1220">
-  <title>JaryalTech | Mobile Apps</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a35">
+  <meta name="description" content="Official apps from JaryalTech: Network Toolbox and UPI SoundBox.">
+  <title>JaryalTech | Useful Apps & Tools</title>
   <style>
     :root {
-      --bg: #0b1220;
-      --surface: #121d30;
-      --surface-light: #192840;
+      color-scheme: dark;
+      --bg: #071426;
+      --panel: #10233d;
+      --panel-border: rgba(255,255,255,.10);
       --text: #f4f7fb;
-      --muted: #aab8cc;
-      --accent: #69a7ff;
-      --accent-2: #5ee0bd;
-      --border: rgba(255,255,255,.10);
+      --muted: #aab8ca;
+      --accent: #55d6be;
+      --blue: #65a9ff;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 0%, rgba(52,115,210,.22), transparent 34rem),
-        radial-gradient(circle at 90% 30%, rgba(35,177,148,.13), transparent 30rem),
+        radial-gradient(ellipse at 12% 0%, rgba(27,112,176,.28), transparent 42%),
+        radial-gradient(ellipse at 90% 20%, rgba(23,181,153,.13), transparent 35%),
         var(--bg);
-      line-height: 1.6;
     }
-
-    a { color: inherit; }
-
-    .container {
-      width: min(1080px, calc(100% - 40px));
-      margin: 0 auto;
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 34px 0 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: .2px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 13px; color: #061b2c; font-size: 20px; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
     }
-
-    header {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 750;
-      letter-spacing: .2px;
-    }
-
-    .brand span { color: var(--accent); }
-
-    .nav-label {
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .hero {
-      padding: 76px 0 48px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 6px 13px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--accent-2);
-      background: rgba(94,224,189,.07);
-      font-size: .82rem;
-      font-weight: 650;
-      letter-spacing: .3px;
-    }
-
-    h1 {
-      margin: 18px 0 12px;
-      font-size: clamp(2.2rem, 6vw, 3.8rem);
-      line-height: 1.12;
-      letter-spacing: -1.5px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
+    .hero { text-align: center; padding: 52px 0 42px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 800; }
+    h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; margin: 14px 0; letter-spacing: -1.8px; }
+    .hero p { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 17px; line-height: 1.7; }
     .apps {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-      padding: 24px 0 76px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px; align-items: stretch; padding: 8px 0 58px;
     }
-
     .app-card {
-      display: flex;
-      flex-direction: column;
-      padding: 30px;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(25,40,64,.96), rgba(18,29,48,.96));
-      box-shadow: 0 18px 45px rgba(0,0,0,.18);
+      display: flex; flex-direction: column; min-width: 0;
+      padding: 26px; border: 1px solid var(--panel-border); border-radius: 22px;
+      background: linear-gradient(155deg, rgba(20,45,74,.96), rgba(12,29,50,.96));
+      box-shadow: 0 18px 50px rgba(0,0,0,.20);
     }
-
-    .app-top {
-      display: flex;
-      align-items: center;
-      gap: 17px;
-      margin-bottom: 18px;
-    }
-
+    .app-top { display: flex; align-items: center; gap: 18px; min-height: 104px; }
     .app-icon {
-      display: grid;
-      place-items: center;
-      flex: 0 0 66px;
-      width: 66px;
-      height: 66px;
-      border-radius: 18px;
-      font-size: 2rem;
-      background: rgba(105,167,255,.14);
-      border: 1px solid rgba(105,167,255,.2);
+      width: 88px; height: 88px; flex: 0 0 88px; object-fit: cover;
+      border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25);
     }
-
-    .soundbox .app-icon {
-      background: rgba(94,224,189,.12);
-      border-color: rgba(94,224,189,.2);
+    .app-title { min-width: 0; }
+    h2 { margin: 0 0 8px; font-size: 23px; line-height: 1.2; }
+    .category { color: var(--muted); font-size: 13px; }
+    .app-desc { color: #c2cede; line-height: 1.65; margin: 22px 0 18px; min-height: 78px; }
+    .features { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+    .features span {
+      font-size: 12px; color: #d7e6f6; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 30px; padding: 7px 10px; background: rgba(255,255,255,.04);
     }
-
-    h2 {
-      margin: 0;
-      font-size: 1.55rem;
-      line-height: 1.25;
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 44px;
+      padding: 0 18px; border-radius: 11px; text-decoration: none; font-weight: 750; font-size: 14px;
+      background: var(--accent); color: #06251f;
     }
-
-    .category {
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: .88rem;
-    }
-
-    .app-card p {
-      margin: 0 0 24px;
-      color: var(--muted);
-    }
-
-    .status {
-      align-self: flex-start;
-      margin: 0 0 22px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      color: #a8f2d9;
-      background: rgba(94,224,189,.11);
-      font-size: .78rem;
-      font-weight: 700;
-    }
-
-    .status.coming {
-      color: #c8d8ff;
-      background: rgba(105,167,255,.12);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: auto;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 10px 16px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      text-decoration: none;
-      font-size: .91rem;
-      font-weight: 650;
-      transition: transform .18s ease, background .18s ease;
-    }
-
-    .button:hover { transform: translateY(-2px); }
-
-    .button.primary {
-      color: #071426;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .button.secondary {
-      color: var(--text);
-      background: rgba(255,255,255,.04);
-    }
-
+    .btn.secondary { color: #e5edf7; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); }
+    .coming { color: #f4d58a; font-size: 13px; font-weight: 700; }
     .about {
-      margin: 0 0 70px;
-      padding: 30px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: rgba(18,29,48,.65);
+      border-top: 1px solid rgba(255,255,255,.10); padding: 30px 0 42px;
+      color: var(--muted); text-align: center; line-height: 1.7;
     }
-
-    .about h2 { margin-bottom: 9px; }
-
-    .about p {
-      max-width: 700px;
-      margin: 0 auto;
-      color: var(--muted);
-    }
-
-    footer {
-      padding: 24px 0 32px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: .88rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover { color: var(--text); }
-
+    .about strong { color: var(--text); }
+    footer { text-align: center; color: #8292a8; font-size: 12px; padding: 0 0 28px; }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     @media (max-width: 720px) {
-      .hero { padding: 56px 0 32px; }
-      .apps { grid-template-columns: 1fr; padding-bottom: 48px; }
-      .app-card { padding: 24px; }
-      .about { margin-bottom: 48px; padding: 24px; }
+      .wrap { width: min(100% - 28px, 540px); }
+      header { padding-top: 22px; }
+      .hero { padding: 38px 0 30px; }
+      .apps { grid-template-columns: 1fr; gap: 16px; padding-bottom: 38px; }
+      .app-card { padding: 22px; }
+      .app-desc { min-height: 0; }
     }
-
-    @media (max-width: 420px) {
-      .container { width: min(100% - 28px, 1080px); }
-      .nav-label { display: none; }
-      .actions { flex-direction: column; }
-      .button { width: 100%; }
+    @media (max-width: 390px) {
+      .app-top { gap: 13px; }
+      .app-icon { width: 74px; height: 74px; flex-basis: 74px; border-radius: 17px; }
+      h2 { font-size: 20px; }
     }
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand">Jaryal<span>Tech</span></div>
-      <div class="nav-label">Useful apps. Simple experiences.</div>
-    </div>
+  <header class="wrap">
+    <div class="brand"><span class="brand-mark">J</span><span>JaryalTech</span></div>
   </header>
 
-  <main>
-    <section class="hero container">
-      <span class="eyebrow">OUR MOBILE APPS</span>
-      <h1>Technology that makes<br> everyday tasks easier.</h1>
-      <p>Explore our mobile applications, built to provide practical tools and convenient experiences.</p>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Simple tools. Smarter everyday work.</div>
+      <h1>Apps built to make<br>technology more useful.</h1>
+      <p>Explore practical Android apps from JaryalTech, designed to make everyday tasks easier.</p>
     </section>
 
-    <section class="apps container" aria-label="Mobile applications">
-      <!-- NETWORK TOOLBOX -->
+    <section class="apps" aria-label="JaryalTech apps">
       <article class="app-card">
         <div class="app-top">
-          <div class="app-icon" aria-hidden="true">🛠️</div>
-          <div>
+          <img class="app-icon"
+            src="https://play-lh.googleusercontent.com/Zu-NteMyJLSEm2vmokdhaxmzyGSsrfoX0DBT_BFO5Xz1evH9UIg-CIt4uO1OosMaOqGmwm6EBdpry-nMb6Rj"
+            alt="Network Toolbox app icon">
+          <div class="app-title">
             <h2>Network Toolbox</h2>
-            <div class="category">Network utilities &amp; diagnostics</div>
+            <div class="category">Network utilities & diagnostics</div>
           </div>
         </div>
-        <p>A collection of useful network tools to help you check, diagnose and troubleshoot network connectivity.</p>
-        <span class="status">Available on Google Play</span>
+        <p class="app-desc">A handy collection of network tools for connectivity testing, troubleshooting and technical analysis.</p>
+        <div class="features">
+          <span>Ping</span><span>DNS Lookup</span><span>Port Test</span><span>Speed Test</span>
+        </div>
         <div class="actions">
-          <a class="button primary"
-             href="https://play.google.com/store/apps/details?id=com.jaryaltech.networktoolbox"
-             target="_blank" rel="noopener noreferrer">Get the app</a>
-          <a class="button secondary" href="privacy-policy.html">Privacy Policy</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.jaryaltech.networktoolbox" target="_blank" rel="noopener">Get it on Google Play</a>
+          <a class="btn secondary" href="privacy-policy.html">Privacy Policy</a>
         </div>
       </article>
 
-      <!-- UPI SOUNDBOX -->
-      <article class="app-card soundbox">
+      <article class="app-card">
         <div class="app-top">
-          <div class="app-icon" aria-hidden="true">🔊</div>
-          <div>
+          <img class="app-icon" src="assets/upi-soundbox.webp" alt="UPI SoundBox app artwork">
+          <div class="app-title">
             <h2>UPI SoundBox</h2>
-            <div class="category">UPI payment voice alerts</div>
+            <div class="category">Turn your phone into a payment soundbox</div>
           </div>
         </div>
-        <p>Turn your smartphone into a UPI payment soundbox and hear alerts when supported payment notifications are detected.</p>
-        <span class="status coming">Coming Soon</span>
+        <p class="app-desc">Get an audible announcement when supported UPI payment notifications are detected on your phone.</p>
+        <div class="features">
+          <span>Payment alerts</span><span>Voice announcements</span><span>On-device setup</span>
+        </div>
         <div class="actions">
-          <a class="button secondary" href="privacy.html">Privacy Policy</a>
+          <span class="coming">Coming Soon</span>
+          <a class="btn secondary" href="privacy.html">Privacy Policy</a>
         </div>
       </article>
     </section>
 
-    <section class="about container">
-      <h2>About JaryalTech</h2>
-      <p>We build practical mobile applications designed to make everyday digital tasks simpler and more convenient.</p>
+    <section class="about">
+      <strong>About JaryalTech</strong><br>
+      Building practical digital tools and mobile applications.
     </section>
   </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>&copy; <span id="year">2026</span> JaryalTech. All rights reserved.</div>
-      <nav class="footer-links" aria-label="Privacy policies">
-        <a href="privacy-policy.html">Network Toolbox Privacy</a>
-        <a href="privacy.html">UPI SoundBox Privacy</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script>
-    // Keep the copyright year current.
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <footer class="wrap">© <span id="year"></span> JaryalTech. All rights reserved.</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
